@@ -1,0 +1,32 @@
+<section class="card block">
+  <h2>Employee Management</h2>
+
+  <input class="input" placeholder="Search by Employee Name, ID, Role" (input)="search($any($event.target).value)" />
+
+  <p class="info" *ngIf="message">{{ message }}</p>
+
+  <div class="table-wrap">
+    <table>
+      <tr>
+        <th>Employee ID</th>
+        <th>Name</th>
+        <th>Department</th>
+        <th>Role</th>
+        <th>Email</th>
+        <th>Actions</th>
+      </tr>
+
+      <tr *ngFor="let emp of filteredEmployees">
+        <td>{{ emp.employeeId }}</td>
+        <td>{{ emp.name }}</td>
+        <td>{{ emp.department }}</td>
+        <td>{{ emp.role }}</td>
+        <td>{{ emp.email }}</td>
+        <td>
+          <button class="btn btn-secondary" (click)="viewDetails(emp.empId)">View Details</button>
+          <button class="btn btn-danger" (click)="deleteEmployee(emp.empId)">Delete</button>
+        </td>
+      </tr>
+    </table>
+  </div>
+</section>

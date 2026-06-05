@@ -1,0 +1,101 @@
+<section *ngIf="details">
+  <p class="info" *ngIf="message">{{ message }}</p>
+
+  <div class="card block">
+    <h2>Employee Details</h2>
+    <p><strong>Employee ID:</strong> {{ details.employee?.employeeId }}</p>
+    <p><strong>Name:</strong> {{ details.employee?.name }}</p>
+    <p><strong>Department:</strong> {{ details.employee?.department }}</p>
+    <p><strong>Role:</strong> {{ details.employee?.role }}</p>
+    <p><strong>Email:</strong> {{ details.employee?.email }}</p>
+    <p><strong>Phone:</strong> {{ details.employee?.phoneNumber }}</p>
+  </div>
+
+  <div class="card block">
+    <h3>Assigned Assets</h3>
+    <div class="table-wrap">
+      <table>
+        <tr>
+          <th>Asset Name</th>
+          <th>Asset ID</th>
+          <th>Category</th>
+          <th>Assigned Date</th>
+          <th>Return Deadline</th>
+          <th>Status</th>
+          <th>Action</th>
+        </tr>
+        <tr *ngFor="let row of details.assignedAssets">
+          <td>{{ row.asset?.assetName }}</td>
+          <td>{{ row.asset?.assetCode }}</td>
+          <td>{{ row.asset?.category }}</td>
+          <td>{{ row.allocatedDate }}</td>
+          <td>{{ row.returnDeadline }}</td>
+          <td><span class="status-badge badge-active">{{ row.asset?.assetStatus }}</span></td>
+          <td><button class="btn btn-warning" (click)="unassignAsset(row.allocationId)">Unassign</button></td>
+        </tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="card block">
+    <h3>Asset History</h3>
+    <div class="table-wrap">
+      <table>
+        <tr>
+          <th>Asset Name</th>
+          <th>Assigned Date</th>
+          <th>Returned Date</th>
+          <th>Status</th>
+        </tr>
+        <tr *ngFor="let row of details.assetHistory">
+          <td>{{ row.asset?.assetName }}</td>
+          <td>{{ row.allocatedDate }}</td>
+          <td>{{ row.returnedDate || '-' }}</td>
+          <td><span class="status-badge badge-returned">{{ row.allocationStatus }}</span></td>
+        </tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="card block">
+    <h3>Return History</h3>
+    <div class="table-wrap">
+      <table>
+        <tr>
+          <th>Asset Name</th>
+          <th>Return Date</th>
+          <th>Return Status</th>
+          <th>Remarks</th>
+        </tr>
+        <tr *ngFor="let row of details.returnHistory">
+          <td>{{ row.asset?.assetName }}</td>
+          <td>{{ row.returnedDate }}</td>
+          <td><span class="status-badge badge-returned">{{ row.returnStatus || 'RETURNED' }}</span></td>
+          <td>{{ row.returnRemarks || '-' }}</td>
+        </tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="card block">
+    <h3>Ticket History</h3>
+    <div class="table-wrap">
+      <table>
+        <tr>
+          <th>Ticket ID</th>
+          <th>Asset</th>
+          <th>Issue Type</th>
+          <th>Issue</th>
+          <th>Status</th>
+        </tr>
+        <tr *ngFor="let row of details.ticketHistory">
+          <td>{{ row.ticketId }}</td>
+          <td>{{ row.asset?.assetName }}</td>
+          <td>{{ row.issueType }}</td>
+          <td>{{ row.issueDescription }}</td>
+          <td><span class="status-badge badge-pending">{{ row.ticketStatus }}</span></td>
+        </tr>
+      </table>
+    </div>
+  </div>
+</section>

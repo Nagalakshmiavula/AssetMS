@@ -1,0 +1,91 @@
+<section>
+  <h2>Ticket Management</h2>
+
+  <div class="card block" *ngIf="role === 'EMPLOYEE'">
+    <h3>Raise Ticket</h3>
+
+    <form [formGroup]="ticketForm" (ngSubmit)="createTicket()" class="form-grid">
+      <div>
+        <label>Asset ID <span class="required">*</span></label>
+        <select formControlName="assetId" class="input">
+          <option value="">-- Select Asset --</option>
+          <option *ngFor="let asset of myAssets" [value]="asset.assetId">
+            {{ asset.assetCode }} - {{ asset.assetName }}
+          </option>
+        </select>
+        <small *ngIf="myAssets.length === 0" style="color: #ea7a1f;">No assigned assets available</small>
+      </div>
+
+      <div>
+        <label>Asset Name</label>
+        <input class="input" [value]="selectedAssetName || 'Select an asset above'" disabled />
+      </div>
+
+      <div>
+        <label>Issue Type <span class="required">*</span></label>
+        <select formControlName="issueType" class="input">
+          <option value="DAMAGED">🔧 DAMAGED</option>
+          <option value="LOST">🔍 LOST</option>
+        </select>
+      </div>
+
+      <div style="grid-column: 1 / -1;">
+        <label>Issue Description <span class="required">*</span></label>
+        <textarea formControlName="issueDescription" rows="3" class="input"
+          placeholder="Describe the issue (minimum 10 characters)..."></textarea>
+        <small *ngIf="ticketForm.get('issueDescription')?.value?.length < 10" style="color: #ea7a1f;">
+          {{ ticketForm.get('issueDescription')?.value?.length || 0 }}/10 characters
+        </small>
+      </div>
+
+      <button class="btn btn-primary" type="submit" style="grid-column: 1 / -1;">Create Ticket</button>
+    </form>
+
+    <p class="info">{{ message }}</p>
+  </div>
+
+  <div class="card block">
+    <h3>{{ role === 'ADMIN' ? 'Open Tickets' : 'My Tickets' }}</h3>
+    <div class="table-wrap">
+      <table>
+        <tr>
+          <th>Ticket ID</th>
+          <th>Employee</th>
+          <th>Asset</th>
+          <th>Issue Type</th>
+          <th>Issue</th>
+          <th>Status</th>
+          <th>Created Date</th>
+          <th *ngIf="role === 'ADMIN'">Action</th>
+        </tr>
+
+        <tr *ngFor="let ticket of tickets">
+          <td>{{ ticket.ticketId }}</td>
+          <td>{{ ticket.employee?.name }}</td>
+          <td>{{ ticket.asset?.assetName }} ({{ ticket.asset?.assetCode }})</td>
+          <td>{{ ticket.issueType }}</td>
+          <td>{{ ticket.issueDescription }}</td>
+          <td>
+            <span class="status-badge" [ngClass]="getBadgeClass(ticket.ticketStatus)">{{ ticket.ticketStatus }}</span>
+          </td>
+          <td>{{ ticket.createdDate }}</td>
+          <td *ngIf="role === 'ADMIN'">
+            <button class="btn btn-warning" *ngIf="ticket.issueType === 'DAMAGED' && ticket.ticketStatus === 'PENDING'"
+              (click)="updateStatus(ticket.ticketId, 'UNDER_REPAIR')">Start Repair</button>
+            <button class="btn btn-primary"
+              *ngIf="ticket.issueType === 'DAMAGED' && ticket.ticketStatus === 'UNDER_REPAIR'"
+              (click)="updateStatus(ticket.ticketId, 'RESOLVED')">Resolve</button>
+            <button class="btn btn-secondary"
+              *ngIf="ticket.issueType === 'DAMAGED' && ticket.ticketStatus === 'RESOLVED'"
+              (click)="updateStatus(ticket.ticketId, 'CLOSED')">Close</button>
+
+            <button class="btn btn-warning" *ngIf="ticket.issueType === 'LOST' && ticket.ticketStatus === 'PENDING'"
+              (click)="updateStatus(ticket.ticketId, 'UNDER_REVIEW')">Under Review</button>
+            <button class="btn btn-danger" *ngIf="ticket.issueType === 'LOST' && ticket.ticketStatus === 'UNDER_REVIEW'"
+              (click)="updateStatus(ticket.ticketId, 'CLOSED')">Confirm Lost</button>
+          </td>
+        </tr>
+      </table>
+    </div>
+  </div>
+</section>

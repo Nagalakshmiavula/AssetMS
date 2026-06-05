@@ -1,0 +1,87 @@
+<section>
+  <h2>Employee Dashboard</h2>
+
+  <div class="card block" *ngIf="profile">
+    <h3>My Profile</h3>
+    <p><strong>Employee ID:</strong> {{ profile.employeeId }}</p>
+    <p><strong>Name:</strong> {{ profile.name }}</p>
+    <p><strong>Department:</strong> {{ profile.department }}</p>
+    <p><strong>Email:</strong> {{ profile.email }}</p>
+  </div>
+
+  <div class="card block">
+    <h3>Assigned Assets</h3>
+    <div class="table-wrap">
+      <table>
+        <tr>
+          <th>Asset ID</th>
+          <th>Asset</th>
+          <th>Status</th>
+          <th>Deadline</th>
+        </tr>
+        <tr *ngFor="let row of assignedAssets">
+          <td>{{ row.asset?.assetCode }}</td>
+          <td>{{ row.asset?.assetName }}</td>
+          <td>{{ row.asset?.assetStatus }}</td>
+          <td>{{ row.returnDeadline }}</td>
+        </tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="card block">
+    <h3>Return History</h3>
+    <div class="table-wrap">
+      <table>
+        <tr>
+          <th>Asset</th>
+          <th>Returned Date</th>
+          <th>Return Status</th>
+          <th>Remarks</th>
+        </tr>
+        <tr *ngFor="let row of returnedAssets">
+          <td>{{ row.asset?.assetName }}</td>
+          <td>{{ row.returnedDate }}</td>
+          <td>{{ row.returnStatus || 'RETURNED' }}</td>
+          <td>{{ row.returnRemarks || '-' }}</td>
+        </tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="card block">
+    <h3>Overdue History</h3>
+    <div class="table-wrap">
+      <table>
+        <tr>
+          <th>Asset</th>
+          <th>Deadline</th>
+          <th>Status</th>
+        </tr>
+        <tr *ngFor="let row of overdueAssets">
+          <td>{{ row.asset?.assetName }}</td>
+          <td>{{ row.returnDeadline }}</td>
+          <td><span class="status-badge badge-overdue">OVERDUE</span></td>
+        </tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="card block">
+    <h3>Ticket History</h3>
+    <div class="table-wrap">
+      <table>
+        <tr>
+          <th>Asset</th>
+          <th>Issue</th>
+          <th>Status</th>
+        </tr>
+        <tr *ngFor="let row of myTickets">
+          <td>{{ row.asset?.assetName }}</td>
+          <td>{{ row.issueDescription }}</td>
+          <td>{{ row.ticketStatus }}</td>
+        </tr>
+      </table>
+    </div>
+  </div>
+</section>

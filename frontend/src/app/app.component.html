@@ -1,0 +1,30 @@
+<div class="app-shell" *ngIf="isLoggedIn(); else authPage">
+  <aside class="sidebar">
+    <div class="brand">CAMS</div>
+    <p class="subtitle">Corporate Asset Management</p>
+
+    <nav class="menu">
+      <a routerLink="/admin-dashboard" routerLinkActive="active" *ngIf="isAdmin()">Dashboard</a>
+      <a routerLink="/employee-management" routerLinkActive="active" *ngIf="isAdmin()">Employee Management</a>
+      <a routerLink="/asset-management" routerLinkActive="active" *ngIf="isAdmin()">Asset Management</a>
+      <a routerLink="/asset-assignment" routerLinkActive="active" *ngIf="isAdmin()">Asset Assignment</a>
+      <a routerLink="/asset-tracking" routerLinkActive="active" *ngIf="isAdmin()">Asset Tracking</a>
+      <a routerLink="/ticket-management" routerLinkActive="active">Ticket Management</a>
+      <a routerLink="/employee-dashboard" routerLinkActive="active" *ngIf="isEmployee()">My Dashboard</a>
+    </nav>
+
+    <button class="btn btn-danger logout-btn" (click)="logout()">Logout</button>
+  </aside>
+
+  <main class="content-area">
+    <div class="container">
+      <router-outlet></router-outlet>
+    </div>
+  </main>
+</div>
+
+<ng-template #authPage>
+  <main class="container">
+    <router-outlet></router-outlet>
+  </main>
+</ng-template>

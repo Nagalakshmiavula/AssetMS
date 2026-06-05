@@ -1,0 +1,96 @@
+<section>
+  <h2>Admin Dashboard</h2>
+
+  <div class="cards">
+    <div class="card stat">
+      <h3>Total Employees</h3>
+      <p>{{ totalEmployees }}</p>
+    </div>
+    <div class="card stat">
+      <h3>Total Assets</h3>
+      <p>{{ totalAssets }}</p>
+    </div>
+    <div class="card stat">
+      <h3>Assigned Assets</h3>
+      <p>{{ assignedAssets }}</p>
+    </div>
+    <div class="card stat">
+      <h3>Available Assets</h3>
+      <p>{{ availableAssets }}</p>
+    </div>
+    <div class="card stat">
+      <h3>Overdue Assets</h3>
+      <p>{{ overdueAssets }}</p>
+    </div>
+    <div class="card stat">
+      <h3>Lost Assets</h3>
+      <p>{{ lostAssets }}</p>
+    </div>
+    <div class="card stat">
+      <h3>Open Tickets</h3>
+      <p>{{ openTickets }}</p>
+    </div>
+  </div>
+
+  <div class="grid-two">
+    <div class="card block">
+      <h3>Recent Allocations</h3>
+      <div class="table-wrap">
+        <table>
+          <tr>
+            <th>Asset ID</th>
+            <th>Asset</th>
+            <th>Employee</th>
+            <th>Deadline</th>
+          </tr>
+          <tr *ngFor="let row of recentAllocations">
+            <td>{{ row.asset?.assetCode }}</td>
+            <td>{{ row.asset?.assetName }}</td>
+            <td>{{ row.employee?.name }}</td>
+            <td>{{ row.returnDeadline }}</td>
+          </tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="card block">
+      <h3>Overdue Assets</h3>
+      <div class="table-wrap">
+        <table>
+          <tr>
+            <th>Asset ID</th>
+            <th>Asset</th>
+            <th>Employee</th>
+            <th>Status</th>
+          </tr>
+          <tr *ngFor="let row of overdueList">
+            <td>{{ row.asset?.assetCode }}</td>
+            <td>{{ row.asset?.assetName }}</td>
+            <td>{{ row.employee?.name }}</td>
+            <td><span class="status-badge badge-overdue">{{ row.allocationStatus }}</span></td>
+          </tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="card block">
+      <h3>Open Tickets</h3>
+      <div class="table-wrap">
+        <table>
+          <tr>
+            <th>Employee</th>
+            <th>Asset</th>
+            <th>Issue Type</th>
+            <th>Description</th>
+          </tr>
+          <tr *ngFor="let row of openTicketsList">
+            <td>{{ row.employee?.name }}</td>
+            <td>{{ row.asset?.assetName }}</td>
+            <td>{{ row.issueType }}</td>
+            <td>{{ row.issueDescription }}</td>
+          </tr>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>

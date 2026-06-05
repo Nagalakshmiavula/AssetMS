@@ -1,0 +1,196 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --bg: #f3f5f8;
+  --surface: #ffffff;
+  --text: #10233f;
+  --muted: #64748b;
+  --primary: #0e3a66;
+  --primary-soft: #e8eff6;
+  --danger: #dc2626;
+  --warning: #ea7a1f;
+  --success: #278f5d;
+  --border: #d4dde8;
+  --returned: #6b7280;
+  --repair: #2563eb;
+  --lost: #7f1d1d;
+  --assigned: #d97706;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background:
+    radial-gradient(circle at 10% 10%, #dce8f4 0%, transparent 34%),
+    radial-gradient(circle at 90% 5%, #eaf6ee 0%, transparent 30%),
+    linear-gradient(160deg, #f9fbff 0%, #eef3f9 50%, #f2f4f7 100%);
+  color: var(--text);
+}
+
+.container {
+  width: min(1180px, 94%);
+  margin: 22px auto;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: 0 12px 28px rgba(11, 58, 103, 0.08);
+}
+
+.btn {
+  border: 1px solid transparent;
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.btn:hover {
+  transform: translateY(-1px) scale(1.01);
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: white;
+}
+
+.btn-primary:hover {
+  background: #0a2f55;
+}
+
+.btn-danger {
+  background: var(--danger);
+  color: white;
+}
+
+.btn-warning {
+  background: var(--warning);
+  color: white;
+}
+
+.btn-secondary {
+  background: #f8fafc;
+  color: #0f172a;
+  border-color: var(--border);
+}
+
+.input,
+select,
+textarea {
+  width: 100%;
+  padding: 11px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: #ffffff;
+}
+
+.input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: #8cb5da;
+  box-shadow: 0 0 0 3px #dcebf9;
+}
+
+.table-wrap {
+  overflow-x: auto;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  border-bottom: 1px solid var(--border);
+  padding: 12px 10px;
+  text-align: left;
+  font-size: 14px;
+}
+
+th {
+  background: #f1f5f9;
+  color: #334155;
+}
+
+tr:nth-child(even) td {
+  background: #f8fbff;
+}
+
+tr:hover td {
+  background: #ecf4fd;
+}
+
+.status-badge {
+  display: inline-block;
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.badge-active {
+  background: #dff5e7;
+  color: var(--success);
+}
+
+.badge-success {
+  background: #dff5e7;
+  color: var(--success);
+}
+
+.badge-assigned {
+  background: #fff4e5;
+  color: var(--assigned);
+}
+
+.badge-overdue {
+  background: #fde8e8;
+  color: var(--danger);
+}
+
+.badge-pending {
+  background: #fff2e5;
+  color: var(--warning);
+}
+
+.badge-repair {
+  background: #e8f0ff;
+  color: var(--repair);
+}
+
+.badge-lost {
+  background: #fee2e2;
+  color: var(--lost);
+}
+
+.badge-returned {
+  background: #eceff3;
+  color: var(--returned);
+}
+
+.status-red {
+  color: var(--danger);
+  font-weight: 700;
+}
+
+.status-orange {
+  color: #c2410c;
+  font-weight: 700;
+}
+
+.status-green {
+  color: var(--success);
+  font-weight: 700;
+}

@@ -1,0 +1,41 @@
+<section class="card block">
+  <h2>Assign Asset</h2>
+
+  <form [formGroup]="assignmentForm" (ngSubmit)="onAssign()" class="form-grid">
+    <div>
+      <label>Category</label>
+      <select formControlName="category" (change)="onCategoryChange($any($event.target).value)">
+        <option *ngFor="let category of categories" [value]="category">{{ category }}</option>
+      </select>
+    </div>
+
+    <div>
+      <label>Asset ID</label>
+      <select formControlName="assetId">
+        <option value="">Select Asset ID</option>
+        <option *ngFor="let asset of assets" [value]="asset.assetId">
+          {{ asset.assetCode }} - {{ asset.assetName }}
+        </option>
+      </select>
+    </div>
+
+    <div>
+      <label>Select Employee</label>
+      <select formControlName="employeeId">
+        <option value="">Select</option>
+        <option *ngFor="let emp of employees" [value]="emp.empId">
+          {{ emp.employeeId }} - {{ emp.name }}
+        </option>
+      </select>
+    </div>
+
+    <div>
+      <label>Return Deadline</label>
+      <input class="input" type="date" formControlName="returnDeadline" />
+    </div>
+
+    <button class="btn btn-primary" type="submit">Assign Asset</button>
+  </form>
+
+  <p class="info">{{ message }}</p>
+</section>

@@ -1,0 +1,13 @@
+.block {
+  padding: 18px;
+}
+
+.input {
+  margin-bottom: 12px;
+}
+
+.info {
+  margin: 8px 0 12px;
+  color: #0b3a67;
+  font-weight: 600;
+}

@@ -1,0 +1,47 @@
+<section class="card block">
+  <h2>Asset Tracking Page</h2>
+
+  <div class="filters">
+    <button class="btn" [class.btn-primary]="activeFilter === 'ALL'" [class.btn-secondary]="activeFilter !== 'ALL'"
+      (click)="setFilter('ALL')">All Assets</button>
+    <button class="btn" [class.btn-primary]="activeFilter === 'AVAILABLE'"
+      [class.btn-secondary]="activeFilter !== 'AVAILABLE'" (click)="setFilter('AVAILABLE')">Available Assets</button>
+    <button class="btn" [class.btn-primary]="activeFilter === 'ASSIGNED'"
+      [class.btn-secondary]="activeFilter !== 'ASSIGNED'" (click)="setFilter('ASSIGNED')">Assigned Assets</button>
+    <button class="btn" [class.btn-primary]="activeFilter === 'OVERDUE'"
+      [class.btn-secondary]="activeFilter !== 'OVERDUE'" (click)="setFilter('OVERDUE')">Overdue Assets</button>
+    <button class="btn" [class.btn-primary]="activeFilter === 'LOST'" [class.btn-secondary]="activeFilter !== 'LOST'"
+      (click)="setFilter('LOST')">Lost Assets</button>
+    <button class="btn" [class.btn-primary]="activeFilter === 'DAMAGED'"
+      [class.btn-secondary]="activeFilter !== 'DAMAGED'" (click)="setFilter('DAMAGED')">Damaged Assets</button>
+  </div>
+
+  <input class="input" placeholder="Search Asset Name, Asset ID or Employee Name"
+    (input)="search($any($event.target).value)" />
+
+  <div class="table-wrap">
+    <table>
+      <tr>
+        <th>Asset ID</th>
+        <th>Asset Name</th>
+        <th>Employee Name</th>
+        <th>Category</th>
+        <th>Return Deadline</th>
+        <th>Status</th>
+      </tr>
+
+      <tr *ngFor="let row of filteredRows">
+        <td>{{ row.assetCode }}</td>
+        <td>{{ row.assetName }}</td>
+        <td>{{ row.employeeName }}</td>
+        <td>{{ row.category }}</td>
+        <td>{{ row.returnDeadline }}</td>
+        <td>
+          <span class="status-badge" [ngClass]="getStatusClass(row.status)">
+            {{ row.status }}
+          </span>
+        </td>
+      </tr>
+    </table>
+  </div>
+</section>

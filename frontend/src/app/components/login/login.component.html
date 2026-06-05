@@ -1,0 +1,16 @@
+<section class="card auth-card">
+  <h2>Login</h2>
+  <p>Admin and employees can login using existing credentials.</p>
+
+  <form [formGroup]="loginForm" (ngSubmit)="onLogin()">
+    <label>Email</label>
+    <input class="input" type="email" formControlName="email" />
+
+    <label>Password</label>
+    <input class="input" type="password" formControlName="password" />
+
+    <button class="btn btn-primary" type="submit">Login</button>
+  </form>
+
+  <p class="info">{{ message }}</p>
+</section>

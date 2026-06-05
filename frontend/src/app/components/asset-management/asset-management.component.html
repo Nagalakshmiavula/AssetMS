@@ -1,0 +1,97 @@
+<section>
+  <h2>Asset Management</h2>
+
+  <div class="card block">
+    <h3>{{ editingId ? 'Update Asset' : 'Add Asset' }}</h3>
+    <form [formGroup]="assetForm" (ngSubmit)="onSave()" class="form-grid">
+      <div>
+        <label>Asset ID</label>
+        <input class="input"
+          [value]="editingId ? 'Auto Generated and Saved' : 'Will be generated automatically (AST101...)'" disabled />
+      </div>
+      <div>
+        <label>Asset Name</label>
+        <input class="input" placeholder="Enter Asset Name" formControlName="assetName" />
+      </div>
+      <div>
+        <label>Category</label>
+        <select formControlName="category">
+          <option *ngFor="let category of categories" [value]="category">{{ category }}</option>
+        </select>
+      </div>
+      <div>
+        <label>Brand</label>
+        <input class="input" placeholder="Enter Brand Name (Dell, HP, Lenovo...)" formControlName="brand" />
+      </div>
+      <div>
+        <label>Purchase Date</label>
+        <input class="input" type="date" formControlName="purchaseDate" />
+      </div>
+      <div>
+        <label>Warranty Expiry Date</label>
+        <input class="input" type="date" formControlName="warrantyDate" />
+      </div>
+      <div>
+        <label>Asset Status</label>
+        <select formControlName="assetStatus">
+          <option value="AVAILABLE">AVAILABLE</option>
+          <option value="ASSIGNED">ASSIGNED</option>
+          <option value="OVERDUE">OVERDUE</option>
+          <option value="LOST">LOST</option>
+          <option value="UNDER_REPAIR">UNDER_REPAIR</option>
+          <option value="UNASSIGNED">UNASSIGNED</option>
+        </select>
+      </div>
+      <div>
+        <label>Asset Condition</label>
+        <select formControlName="assetCondition">
+          <option value="GOOD">GOOD</option>
+          <option value="FAIR">FAIR</option>
+          <option value="DAMAGED">DAMAGED</option>
+        </select>
+      </div>
+      <button class="btn btn-primary" type="submit">{{ editingId ? 'Update' : 'Add' }} Asset</button>
+      <button class="btn btn-secondary" type="button" (click)="resetForm()">Clear</button>
+    </form>
+    <p class="info" *ngIf="message">{{ message }}</p>
+  </div>
+
+  <div class="card block">
+    <h3>All Assets</h3>
+    <input class="input" placeholder="Search by Asset Name or Asset ID" (input)="onSearch($any($event.target).value)" />
+    <div class="table-wrap">
+      <table>
+        <tr>
+          <th>Asset ID</th>
+          <th>Name</th>
+          <th>Category</th>
+          <th>Status</th>
+          <th>Condition</th>
+          <th>Actions</th>
+        </tr>
+        <tr *ngFor="let asset of filteredAssets">
+          <td>{{ asset.assetCode }}</td>
+          <td>{{ asset.assetName }}</td>
+          <td>{{ asset.category }}</td>
+          <td>
+            <span class="status-badge" [ngClass]="{
+                    'badge-success': asset.assetStatus === 'AVAILABLE',
+                    'badge-assigned': asset.assetStatus === 'ASSIGNED',
+                    'badge-overdue': asset.assetStatus === 'OVERDUE',
+                    'badge-lost': asset.assetStatus === 'LOST',
+                    'badge-repair': asset.assetStatus === 'UNDER_REPAIR',
+                    'badge-returned': asset.assetStatus === 'UNASSIGNED'
+                  }">
+              {{ asset.assetStatus }}
+            </span>
+          </td>
+          <td>{{ asset.assetCondition }}</td>
+          <td>
+            <button class="btn btn-warning" (click)="onEdit(asset)">Edit</button>
+            <button class="btn btn-danger" (click)="onDelete(asset.assetId)">Delete</button>
+          </td>
+        </tr>
+      </table>
+    </div>
+  </div>
+</section>
