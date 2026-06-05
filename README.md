@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Corporate Asset Management System
 
 Beginner-friendly full-stack project using:
@@ -81,3 +82,6 @@ Default Admin account is auto-created on backend startup:
 6. Tracking page shows active/due/overdue
 7. Employee raises damage ticket
 8. Admin closes ticket
+=======
+# CAMS
+>>>>>>> 734df13dfa0a98d28a517cfa1160cb7113ef211c
